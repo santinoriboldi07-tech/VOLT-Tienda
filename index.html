@@ -1,1 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e16">
+<title>VOLT | Accesorios y tecnología</title>
+<style>
+:root{--bg:#f5f6f8;--paper:#fff;--ink:#17191d;--muted:#707782;--line:#e4e6ea;--blue:#2463eb;--blue2:#1748b5;--mint:#dff6ef;--shadow:0 16px 45px #17233a12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{height:76px;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:950;letter-spacing:.23em;font-size:22px}
+.brand b{color:var(--blue)}
+nav{display:flex;gap:25px}
+nav a{color:#59616c;text-decoration:none;font-size:13px;font-weight:650}
+.actions{display:flex;gap:9px;align-items:center}
+button,.btn{font:inherit;border:0;cursor:pointer;border-radius:10px;padding:11px 17px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:var(--blue);color:white}
+.primary:hover{background:var(--blue2)}
+.outline{background:white;color:var(--ink);border:1px solid var(--line)}
+.small{padding:8px 12px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:76px 0 58px}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.06em;margin:17px 0}
+.hero h1 span{color:var(--blue)}
+.lead{font-size:17px;line-height:1.85;color:var(--muted);max-width:570px}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.hero-image{background:white;border:1px solid var(--line);border-radius:26px;padding:16px;box-shadow:var(--shadow);overflow:hidden}
+.hero-image img{display:block;width:100%;height:310px;object-fit:contain;border-radius:16px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 64px}
+.benefits div{background:white;border:1px solid var(--line);border-radius:14px;padding:17px}
+.benefits b{display:block;font-size:14px}
+.benefits span{font-size:12px;color:var(--muted)}
+section.block{padding:30px 0 55px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.section-head h2{font-size:32px;letter-spacing:-.04em;margin:0}
+.section-head p{color:var(--muted);margin:4px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filters button{background:white;border:1px solid var(--line);color:#59616c;border-radius:99px;padding:8px 14px;font-size:12px}
+.filters button.active{background:#17191d;color:white;border-color:#17191d}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.product{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;display:flex;flex-direction:column;min-width:0;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.visual{height:190px;border-radius:12px;background:linear-gradient(145deg,#f0f2f5,#fafafa);display:grid;place-items:center;font-size:76px;position:relative;overflow:hidden}
+.visual img{width:100%;height:100%;object-fit:contain}
+.category{font-size:10px;color:var(--blue);font-weight:850;letter-spacing:.12em;text-transform:uppercase;margin-top:14px}
+.product h3{font-size:16px;margin:4px 0}
+.desc{color:var(--muted);font-size:12px;margin:0 0 10px;min-height:40px}
+.price{font-size:21px;font-weight:900;margin-top:auto}
+.old{font-size:12px;color:#9298a2;text-decoration:line-through;margin-left:7px;font-weight:500}
+.stock{font-size:11px;color:#69717d;margin-top:4px}
+.stock.low{color:#b45309}
+.stock.out{color:#c03939}
+.colors{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 2px}
+.swatch{width:21px;height:21px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #cbd0d7;cursor:pointer;padding:0}
+.swatch.selected{box-shadow:0 0 0 2px var(--blue)}
+.product .add{width:100%;margin-top:12px}
+.product .add:disabled{background:#b8bec8;cursor:not-allowed}
+.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:15px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.why article{padding:22px;background:white;border:1px solid var(--line);border-radius:15px}
+.why h3{margin:0 0 5px}
+.why p{font-size:13px;color:var(--muted);margin:0}
+.cta{margin:20px 0 65px;background:#17243a;color:white;text-align:center;border-radius:22px;padding:42px 20px}
+.cta h2{font-size:30px;margin:0 0 8px}
+.cta p{color:#c4ccda;margin:0 0 18px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
+.shade{position:fixed;inset:0;background:#11182766;z-index:9;opacity:0;pointer-events:none;transition:.2s}
+.shade.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:10;right:0;top:0;height:100dvh;width:min(430px,100%);background:white;transform:translateX(105%);transition:.25s;padding:22px;display:flex;flex-direction:column;box-shadow:-15px 0 45px #0002}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2{margin:0}
+.cart-items{overflow:auto;flex:1}
+.cart-row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+.qty{display:flex;gap:5px;align-items:center}
+.qty button{padding:4px 9px;background:#eef1f5;color:#222}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;padding:15px 0}
+.admin{position:fixed;z-index:12;inset:0;background:#10182799;display:none;place-items:center;padding:15px}
+.admin.open{display:grid}
+.admin-box{width:min(850px,100%);max-height:92dvh;overflow:auto;background:white;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0003}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-top h2{margin:0}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.field label{display:block;font-size:11px;font-weight:800;margin-bottom:5px;color:#525b68}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #d9dee6;border-radius:9px;font:inherit;font-size:13px}
+.field textarea{min-height:70px}
+.admin-products{border-top:1px solid var(--line);margin-top:18px}
+.admin-product{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.admin-product small{display:block;color:var(--muted)}
+.notice{background:#fff7e8;border:1px solid #f5dfb5;color:#87550c;border-radius:10px;padding:10px 12px;font-size:12px;margin:12px 0}
+.login{max-width:360px;margin:35px auto}
+.login input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:8px 0}
+.hidden{display:none!important}
+@media(max-width:760px){
+nav{display:none}
+.hero{grid-template-columns:1fr;padding:48px 0 35px;gap:25px}
+.hero-image img{height:230px}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.visual{height:145px;font-size:60px}
+.product{padding:10px}
+.product h3{font-size:14px}
+.desc{font-size:11px}
+.benefits{grid-template-columns:1fr;gap:8px;margin-bottom:38px}
+.why{grid-template-columns:1fr}
+.section-head{display:block}
+.admin-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+.products{grid-template-columns:1fr 1fr}
+.visual{height:125px}
+.brand{font-size:18px}
+.actions button{padding:9px 11px;font-size:12px}
+.hero h1{font-size:43px}
+.admin-grid{grid-template-columns:1fr}
+.admin-product{grid-template-columns:1fr auto}
+.admin-product .actions-mini{grid-column:1/-1}
+}
+:root{color-scheme:dark;--bg:#0b0e16;--paper:#141926;--ink:#eef1f8;--muted:#a0a9bd;--line:#293247;--blue:#39a9f5;--blue2:#168bd8;--mint:#123b3a;--shadow:0 16px 45px #0006}
+body{background:var(--bg);color:var(--ink)}
+header{background:#0b0e16ed;border-color:var(--line)}
+nav a{color:var(--muted)}
+.hero-image,.benefits div,.product,.why article,.empty,.drawer,.admin-box{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.hero-image{box-shadow:var(--shadow)}
+.filters button{background:var(--paper);color:var(--muted);border-color:var(--line)}
+.filters button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.visual{background:linear-gradient(145deg,#1c2638,#101725);border:1px solid #303b52}
+.category,.eyebrow{color:#54c4ff}
+.desc,.lead,.section-head p,.benefits span,.why p,footer{color:var(--muted)}
+.outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.stock{color:#a8b4c9}
+.drawer{background:var(--paper)}
+.qty button{background:#293247;color:var(--ink)}
+.admin{background:#050912bb}
+.admin-box{background:var(--paper)}
+.field label{color:var(--muted)}
+.field input,.field select,.field textarea,.login input{background:#0e1421;color:var(--ink);border-color:var(--line)}
+.admin-product{border-color:var(--line)}
+.notice{background:#332916;border-color:#6e5427;color:#f5d28b}
+.cta{background:#13243a}
+.product{position:relative}
+.visual{aspect-ratio:1/1;height:auto;min-height:170px}
+.visual img{object-fit:contain;padding:8px}
+.product .category{margin-top:14px}
+.product .add{margin-top:12px}
+.product .ask{width:100%;margin-top:8px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.stock-pill{position:absolute;right:9px;top:9px;background:#123b2e;color:#7de0b3;border-radius:8px;padding:4px 8px;font-size:10px;font-weight:800;z-index:1}
+.stock-pill.out{background:#48242c;color:#ff9ca8}
+.discount-pill{position:absolute;left:9px;top:9px;background:#087f80;color:#d9fffb;border-radius:8px;padding:4px 8px;font-size:10px;font-weight:850;z-index:1}
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f6f8;--paper:#fff;--ink:#17191d;--muted:#707782;--line:#e4e6ea;--blue:#2463eb;--blue2:#1748b5;--shadow:0 16px 45px #17233a12}
+:root[data-theme="light"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="light"] header{background:#ffffffed}
+:root[data-theme="light"] .hero-image,:root[data-theme="light"] .benefits div,:root[data-theme="light"] .product,:root[data-theme="light"] .why article,:root[data-theme="light"] .empty,:root[data-theme="light"] .drawer,:root[data-theme="light"] .admin-box{background:var(--paper);color:var(--ink);border-color:var(--line)}
+:root[data-theme="light"] .filters button{background:white;color:#59616c;border-color:var(--line)}
+:root[data-theme="light"] .filters button.active{background:#17191d;color:white}
+:root[data-theme="light"] .visual{background:linear-gradient(145deg,#f0f2f5,#fafafa);border-color:var(--line)}
+:root[data-theme="light"] .category,:root[data-theme="light"] .eyebrow{color:var(--blue)}
+:root[data-theme="light"] .desc,:root[data-theme="light"] .lead,:root[data-theme="light"] .section-head p,:root[data-theme="light"] .benefits span,:root[data-theme="light"] .why p,:root[data-theme="light"] footer{color:var(--muted)}
+:root[data-theme="light"] .outline{background:white;color:var(--ink);border-color:var(--line)}
+:root[data-theme="light"] .stock{color:#69717d}
+:root[data-theme="light"] .drawer{background:white}
+:root[data-theme="light"] .qty button{background:#eef1f5;color:#222}
+:root[data-theme="light"] .admin-box{background:white}
+:root[data-theme="light"] .field label{color:#525b68}
+:root[data-theme="light"] .field input,:root[data-theme="light"] .field select,:root[data-theme="light"] .field textarea,:root[data-theme="light"] .login input{background:white;color:var(--ink);border-color:#d9dee6}
+:root[data-theme="light"] .admin-product{border-color:var(--line)}
+:root[data-theme="light"] .notice{background:#fff7e8;border-color:#f5dfb5;color:#87550c}
+:root[data-theme="light"] .cta{background:#17243a}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio" style="text-decoration:none;color:inherit">VOL<b>T</b></a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#nosotros">Por qué VOLT</a>
+    </nav>
+    <div class="actions">
+      <button class="outline small" id="themeToggle" onclick="toggleTheme()">☀️ Tema claro</button>
+      <button class="outline small" onclick="openAdmin()">Administrar</button>
+      <button class="primary small" onclick="openCart()">Carrito (<span id="cartCount">0</span>)</button>
+    </div>
+  </div>
+</header>
 
+<main class="wrap">
+  <section class="hero" id="inicio">
+    <div>
+      <span class="eyebrow">TECNOLOGÍA PARA TODOS LOS DÍAS</span>
+      <h1>Tu tecnología,<br>tus accesorios,<br><span>tu estilo.</span></h1>
+      <p class="lead">Descubrí accesorios para acompañar cada momento: fundas en una amplia variedad de colores, cargadores, cables, auriculares y parlantes. Encontrá lo que necesitás, elegí tus favoritos y hacé tu pedido de forma rápida y sencilla.</p>
+      <div class="hero-buttons">
+        <a class="btn primary" href="#catalogo">Explorar productos ↗</a>
+        <a class="btn outline" href="#nosotros">Conocé VOLT</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85" alt="Accesorios y tecnología">
+    </div>
+  </section>
+
+  <div class="benefits">
+    <div><b>✦ Variedad para elegir</b><span>Accesorios y colores para distintos estilos.</span></div>
+    <div><b>✓ Compra simple</b><span>Armá tu carrito y consultá por WhatsApp.</span></div>
+    <div><b>♡ Atención personalizada</b><span>Te ayudamos antes de confirmar tu pedido.</span></div>
+  </div>
+
+  <section class="block" id="catalogo">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">NUESTRO CATÁLOGO</span>
+        <h2>Encontrá tu próximo favorito.</h2>
+        <p>Explorá los productos disponibles y elegí el que va con vos.</p>
+      </div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section class="block" id="nosotros">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">LA EXPERIENCIA VOLT</span>
+        <h2>Lo que necesitás, sin complicaciones.</h2>
+        <p>Una forma simple de encontrar accesorios útiles, funcionales y con estilo.</p>
+      </div>
+    </div>
+    <div class="why">
+      <article><h3>Variedad</h3><p>Opciones para distintos dispositivos, necesidades y preferencias.</p></article>
+      <article><h3>Información clara</h3><p>Consultá características, colores y disponibilidad antes de comprar.</p></article>
+      <article><h3>Atención personalizada</h3><p>Estamos para ayudarte a elegir el accesorio indicado.</p></article>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Elegí. Combiná. Disfrutá.</h2>
+    <p>Encontrá accesorios que acompañen tu día.</p>
+    <a class="btn" style="background:white;color:#17243a" href="#catalogo">Ver catálogo</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 VOLT · Accesorios de tecnología.</div>
+</footer>
+
+<div class="shade" id="shade" onclick="closeCart()"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>Tu carrito</h2>
+    <button class="outline small" onclick="closeCart()">Cerrar ✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="total"><span>Total</span><span id="cartTotal">$0</span></div>
+  <button class="primary" onclick="checkout()">Continuar por WhatsApp</button>
+  <p style="font-size:11px;color:#858b95;text-align:center">El pedido se confirma al coordinar por WhatsApp.</p>
+</aside>
+
+<div class="admin" id="admin">
+  <div class="admin-box">
+    <div class="admin-top">
+      <div>
+        <span class="eyebrow">GESTIÓN DE LA TIENDA</span>
+        <h2>Panel de administración</h2>
+      </div>
+      <button class="outline small" onclick="closeAdmin()">Cerrar ✕</button>
+    </div>
+
+    <div id="loginView" class="login">
+      <p>Ingresá el PIN de administrador para gestionar el catálogo y el stock.</p>
+      <input type="password" id="pin" placeholder="PIN de administrador" inputmode="numeric">
+      <button class="primary" style="width:100%" onclick="loginAdmin()">Ingresar</button>
+      <p id="loginError" style="color:#e05252"></p>
+    </div>
+
+    <div id="adminView" class="hidden">
+      <div class="notice">Los cambios del catálogo se guardan en este navegador. Para administrar desde otro dispositivo, los datos no se sincronizan automáticamente.</div>
+
+      <h3>Agregar o editar producto</h3>
+      <div class="admin-grid">
+        <div class="field"><label>Nombre</label><input id="pName" placeholder="Nombre del producto"></div>
+        <div class="field"><label>Categoría</label><select id="pCategory"><option>Auriculares</option><option>Cargadores</option><option>Cables</option><option>Power banks</option><option>Fundas</option><option>Parlantes</option><option>Otros</option></select></div>
+        <div class="field"><label>Precio</label><input id="pPrice" type="number" min="0" placeholder="Ej. 25000"></div>
+        <div class="field"><label>Stock</label><input id="pStock" type="number" min="0" placeholder="Cantidad"></div>
+        <div class="field"><label>Imagen (URL opcional)</label><input id="pImage" placeholder="https://..."></div>
+        <div class="field"><label>Subir foto</label><input id="pImageFile" type="file" accept="image/*"></div>
+        <div class="field"><label>Colores separados por coma</label><input id="pColors" placeholder="Negro, Azul, Blanco"></div>
+        <div class="field"><label>Descripción</label><textarea id="pDesc" placeholder="Descripción del producto"></textarea></div>
+      </div>
+      <button class="primary" id="saveProductBtn" onclick="saveProduct()">Agregar producto</button>
+      <button class="outline" onclick="resetProductForm()">Limpiar</button>
+
+      <div class="admin-products">
+        <h3>Productos y stock</h3>
+        <div id="adminProducts"></div>
+      </div>
+
+      <div class="admin-products">
+        <h3>Configuración</h3>
+        <div class="field">
+          <label>WhatsApp de la tienda (con código de país, sin + ni espacios)</label>
+          <input id="waNumber" placeholder="549XXXXXXXXXX">
+        </div>
+        <div class="field">
+          <label>Nuevo PIN (opcional)</label>
+          <input id="newPin" type="password" placeholder="Dejar vacío para mantener el actual">
+        </div>
+        <button class="primary" onclick="saveSettings()">Guardar configuración</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const KEY = 'volt_products_v2';
+const SET = 'volt_settings_v2';
+const THEME_KEY = 'volt_theme_v1';
+
+const initial = [
+  {id:11,cat:'Auriculares',name:'Auriculares inalámbricos Bluetooth',desc:'Con estuche de carga, controles táctiles y micrófono para llamadas.',price:29900,stock:5,icon:'🎧',colors:[]},
+  {id:12,cat:'Cargadores',name:'Cargador USB-C + cable',desc:'Cargador compacto para el uso diario. Incluye cable USB-C.',price:16900,stock:5,icon:'🔌',colors:[]},
+  {id:15,cat:'Cables',name:'Cable USB-C a USB-C',desc:'Cable para carga y transferencia de datos.',price:6900,stock:5,icon:'🔗',colors:[]},
+  {id:13,cat:'Power banks',name:'Power bank magnético',desc:'Batería externa compacta para llevar a todas partes.',price:34900,stock:5,icon:'🔋',colors:[]},
+  {id:14,cat:'Fundas',name:'Funda de silicona',desc:'Funda de tacto suave con terminación agradable. Consultá modelos compatibles.',price:9900,stock:5,icon:'📱',colors:['Negro','Blanco','Azul','Azul cielo','Rosa','Rosa claro','Lavanda','Verde','Verde menta','Amarillo','Naranja','Rojo','Gris','Medianoche','Estelar','Product Red']},
+  {id:16,cat:'Parlantes',name:'Parlante JBL Go',desc:'Parlante Bluetooth portátil y compacto. Consultá disponibilidad, colores y precio.',price:0,stock:5,icon:'🔊',colors:['Negro','Azul','Rojo']},
+  {id:17,cat:'Cables',name:'Cable Lightning',desc:'Cable Lightning individual para carga y sincronización de dispositivos compatibles.',price:0,stock:5,icon:'🔌',colors:['Blanco']},
+  {id:18,cat:'Cargadores',name:'Adaptador de carga USB',desc:'Adaptador de pared individual. No incluye cable.',price:0,stock:5,icon:'⚡',colors:['Blanco']}
+];
+
+let products = loadProducts();
+let filter = 'Todos';
+let cart = {};
+let selectedColors = {};
+let editing = null;
+let settings = JSON.parse(localStorage.getItem(SET) || '{"pin":"2468","wa":""}');
+
+const $ = id => document.getElementById(id);
+const productsEl = $('products');
+const filtersEl = $('filters');
+const cartCountEl = $('cartCount');
+const cartItemsEl = $('cartItems');
+const cartTotalEl = $('cartTotal');
+const drawer = $('drawer');
+const shade = $('shade');
+const admin = $('admin');
+const loginView = $('loginView');
+const adminView = $('adminView');
+const pin = $('pin');
+const loginError = $('loginError');
+const adminProducts = $('adminProducts');
+const waNumber = $('waNumber');
+const newPin = $('newPin');
+const pName = $('pName');
+const pCategory = $('pCategory');
+const pPrice = $('pPrice');
+const pStock = $('pStock');
+const pImage = $('pImage');
+const pImageFile = $('pImageFile');
+const pColors = $('pColors');
+const pDesc = $('pDesc');
+const saveProductBtn = $('saveProductBtn');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const b = $('themeToggle');
+  if (b) b.textContent = theme === 'dark' ? '☀️ Tema claro' : '🌙 Tema oscuro';
+}
+
+function toggleTheme() {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+}
+
+applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+function loadProducts() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    return Array.isArray(saved) ? saved : initial.map(p => ({...p}));
+  } catch {
+    return initial.map(p => ({...p}));
+  }
+}
+
+function persist() {
+  localStorage.setItem(KEY, JSON.stringify(products));
+}
+
+function money(n) {
+  return '$' + Number(n || 0).toLocaleString('es-AR');
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+const categories = ['Todos', ...new Set(initial.map(x => x.cat))];
+
+function renderFilters() {
+  filtersEl.innerHTML = categories.map(c =>
+    `<button class="${filter === c ? 'active' : ''}" onclick="setFilter('${c}')">${c}</button>`
+  ).join('');
+}
+
+function setFilter(c) {
+  filter = c;
+  render();
+}
+
+const palette = {
+  'Negro':'#17191d','Blanco':'#fff','Azul':'#2463eb',
+  'Azul cielo':'#8ecdf5','Rosa':'#f18aaa','Rosa claro':'#f8cbd8',
+  'Lavanda':'#b7a1df','Verde':'#4b9b70','Verde menta':'#9bd9c3',
+  'Amarillo':'#f3d34a','Naranja':'#ef9144','Rojo':'#dc4545',
+  'Gris':'#aeb4bc','Medianoche':'#30384b','Estelar':'#e8dfcf',
+  'Product Red':'#c91d32'
+};
+
+function render() {
+  renderFilters();
+
+  const list = products.filter(p => filter === 'Todos' || p.cat === filter);
+
+  productsEl.innerHTML = list.length ? list.map(p => {
+    const colors = p.colors?.length
+      ? `<div class="colors">${p.colors.map(c =>
+          `<button class="swatch ${selectedColors[p.id] === c ? 'selected' : ''}"
+          title="${esc(c)}" aria-label="${esc(c)}"
+          style="background:${palette[c] || '#bbb'}"
+          onclick="chooseColor(${p.id},'${esc(c)}')"></button>`
+        ).join('')}</div>
+        <small style="color:var(--muted)">${selectedColors[p.id] ? 'Color: ' + esc(selectedColors[p.id]) : 'Elegí un color'}</small>`
+      : '';
+
+    const image = p.image
+      ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.parentElement.insertAdjacentText('beforeend','${p.icon || '📦'}')">`
+      : `<span>${p.icon || '📦'}</span>`;
+
+    return `
+      <article class="product">
+        ${p.stock > 0 ? '<span class="stock-pill">Disponible</span>' : '<span class="stock-pill out">Agotado</span>'}
+        <div class="visual">${image}</div>
+        <div class="category">${esc(p.cat)}</div>
+        <h3>${esc(p.name)}</h3>
+        <p class="desc">${esc(p.desc || '')}</p>
+        <div class="price">${p.price > 0 ? money(p.price) : 'Consultar precio'}</div>
+        ${colors}
+        <div class="stock ${p.stock <= 0 ? 'out' : p.stock <= 3 ? 'low' : ''}">
+          ${p.stock <= 0 ? 'Sin stock' : p.stock <= 3 ? '¡Últimas unidades!' : 'Stock disponible'}
+        </div>
+        <button class="primary add" onclick="addToCart(${p.id})"
+          ${p.stock <= 0 || p.price <= 0 ? 'disabled' : ''}>
+          ${p.price > 0 ? 'Agregar al carrito' : 'Precio a consultar'}
+        </button>
+        <button class="ask" onclick="askProduct(${p.id})">Consultar por WhatsApp</button>
+      </article>`;
+  }).join('') : '<div class="empty">No hay productos en esta categoría.</div>';
+}
+
+function chooseColor(id, color) {
+  selectedColors[id] = color;
+  render();
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p || p.stock <= 0 || p.price <= 0) return;
+
+  const key = id + '|' + (selectedColors[id] || '');
+
+  if ((cart[key]?.qty || 0) >= p.stock) {
+    alert('No hay más unidades disponibles de este producto.');
+    return;
+  }
+
+  cart[key] = {
+    id,
+    qty: (cart[key]?.qty || 0) + 1,
+    color: selectedColors[id] || ''
+  };
+
+  renderCart();
+  openCart();
+}
+
+function updateCartCount() {
+  cartCountEl.textContent = Object.values(cart).reduce((a, x) => a + x.qty, 0);
+}
+
+function renderCart() {
+  let total = 0;
+
+  cartItemsEl.innerHTML = Object.entries(cart).map(([key, item]) => {
+    const p = products.find(x => x.id === item.id);
+    if (!p) return '';
+
+    total += p.price * item.qty;
+
+    return `
+      <div class="cart-row">
+        <div>
+          <b>${esc(p.name)}</b><br>
+          <small>${esc(item.color)} · ${money(p.price)} c/u</small>
+        </div>
+        <div class="qty">
+          <button onclick="changeQty('${key}',-1)">−</button>
+          <b>${item.qty}</b>
+          <button onclick="changeQty('${key}',1)">+</button>
+        </div>
+      </div>`;
+  }).join('') || '<p style="color:var(--muted)">Todavía no agregaste productos.</p>';
+
+  cartTotalEl.textContent = money(total);
+  updateCartCount();
+}
+
+function changeQty(key, delta) {
+  const item = cart[key];
+  if (!item) return;
+
+  const p = products.find(x => x.id === item.id);
+  if (!p) return;
+
+  const next = item.qty + delta;
+
+  if (next <= 0) delete cart[key];
+  else if (next <= p.stock) item.qty = next;
+  else alert('No hay stock suficiente.');
+
+  renderCart();
+}
+
+function openCart() {
+  drawer.classList.add('open');
+  shade.classList.add('show');
+  renderCart();
+}
+
+function closeCart() {
+  drawer.classList.remove('open');
+  shade.classList.remove('show');
+}
+
+function askProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+
+  if (!settings.wa) {
+    alert('Primero configurá el WhatsApp de la tienda desde Administrar → Configuración.');
+    return;
+  }
+
+  const color = selectedColors[id] || '';
+  const msg = `Hola VOLT, quiero consultar por ${p.name}${color ? ' en color ' + color : ''}. ¿Me pasan precio y disponibilidad?`;
+
+  window.open(
+    'https://wa.me/' + settings.wa.replace(/\D/g, '') + '?text=' + encodeURIComponent(msg),
+    '_blank'
+  );
+}
+
+function checkout() {
+  const entries = Object.values(cart);
+
+  if (!entries.length) {
+    alert('Tu carrito está vacío.');
+    return;
+  }
+
+  if (!settings.wa) {
+    alert('Primero configurá el WhatsApp de la tienda desde Administrar → Configuración.');
+    return;
+  }
+
+  let total = 0;
+  let lines = ['Hola VOLT, quiero consultar por este pedido:', ''];
+
+  for (const item of entries) {
+    const p = products.find(x => x.id === item.id);
+
+    if (!p || item.qty > p.stock) {
+      alert('El stock cambió. Revisá tu carrito.');
+      return;
+    }
+
+    total += p.price * item.qty;
+    lines.push(`${item.qty} x ${p.name}${item.color ? ' (' + item.color + ')' : ''} - ${money(p.price * item.qty)}`);
+  }
+
+  lines.push('', 'Total: ' + money(total));
+
+  window.open(
+    'https://wa.me/' + settings.wa.replace(/\D/g, '') + '?text=' + encodeURIComponent(lines.join('\n')),
+    '_blank'
+  );
+}
+
+function openAdmin() {
+  admin.classList.add('open');
+  loginView.classList.remove('hidden');
+  adminView.classList.add('hidden');
+  pin.value = '';
+  loginError.textContent = '';
+}
+
+function closeAdmin() {
+  admin.classList.remove('open');
+}
+
+function loginAdmin() {
+  if (pin.value === settings.pin) {
+    loginView.classList.add('hidden');
+    adminView.classList.remove('hidden');
+    waNumber.value = settings.wa || '';
+    renderAdmin();
+  } else {
+    loginError.textContent = 'PIN incorrecto. Intentá nuevamente.';
+  }
+}
+
+function renderAdmin() {
+  adminProducts.innerHTML = products.map(p => `
+    <div class="admin-product">
+      <div>
+        <b>${esc(p.name)}</b>
+        <small>${esc(p.cat)} · ${p.price ? money(p.price) : 'Precio pendiente'} · ${p.stock} unidades</small>
+      </div>
+      <span class="${p.stock <= 3 ? 'stock low' : 'stock'}">
+        ${p.stock === 0 ? 'AGOTADO' : p.stock <= 3 ? 'STOCK BAJO' : 'DISPONIBLE'}
+      </span>
+      <div class="actions-mini">
+        <button class="outline small" onclick="editProduct(${p.id})">Editar</button>
+        <button class="outline small" onclick="adjustStock(${p.id},-1)">− Stock</button>
+        <button class="outline small" onclick="adjustStock(${p.id},1)">+ Stock</button>
+        <button class="outline small" onclick="deleteProduct(${p.id})">Eliminar</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function saveProduct() {
+  const name = pName.value.trim();
+  const cat = pCategory.value;
+  const price = Number(pPrice.value);
+  const stock = Number(pStock.value);
+
+  if (!name || pPrice.value === '' || pStock.value === '' || price < 0 || stock < 0) {
+    alert('Completá nombre, precio y stock con valores válidos.');
+    return;
+  }
+
+  const uploaded = pImageFile.files[0];
+  const image = uploaded ? await readImage(uploaded) : (pImage.value.trim() || '');
+
+  const data = {
+    id: editing ?? Date.now(),
+    name,
+    cat,
+    price,
+    stock,
+    desc: pDesc.value.trim(),
+    image,
+    icon: '📦',
+    colors: pColors.value.split(',').map(x => x.trim()).filter(Boolean)
+  };
+
+  if (editing !== null) {
+    products = products.map(p => p.id === editing ? data : p);
+  } else {
+    products.push(data);
+  }
+
+  persist();
+  render();
+  renderAdmin();
+  resetProductForm();
+  alert('Producto guardado correctamente.');
+}
+
+function readImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+
+  editing = id;
+  pName.value = p.name;
+  pCategory.value = p.cat;
+  pPrice.value = p.price;
+  pStock.value = p.stock;
+  pImage.value = p.image?.startsWith('http') ? p.image : '';
+  pColors.value = (p.colors || []).join(', ');
+  pDesc.value = p.desc || '';
+  saveProductBtn.textContent = 'Guardar cambios';
+
+  document.querySelector('.admin-box').scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+function resetProductForm() {
+  editing = null;
+  pName.value = '';
+  pPrice.value = '';
+  pStock.value = '';
+  pImage.value = '';
+  pImageFile.value = '';
+  pColors.value = '';
+  pDesc.value = '';
+  saveProductBtn.textContent = 'Agregar producto';
+}
+
+function adjustStock(id, delta) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+
+  p.stock = Math.max(0, p.stock + delta);
+  persist();
+  render();
+  renderAdmin();
+}
+
+function deleteProduct(id) {
+  const p = products.find(x => x.id === id);
+
+  if (!p || !confirm(`¿Eliminar ${p.name} del catálogo?`)) return;
+
+  products = products.filter(x => x.id !== id);
+
+  Object.keys(cart).forEach(k => {
+    if (cart[k].id === id) delete cart[k];
+  });
+
+  persist();
+  render();
+  renderAdmin();
+  renderCart();
+}
+
+function saveSettings() {
+  const wa = waNumber.value.replace(/\D/g, '');
+
+  if (wa && wa.length < 10) {
+    alert('Ingresá un número con código de país.');
+    return;
+  }
+
+  settings.wa = wa;
+
+  if (newPin.value.trim()) {
+    if (newPin.value.trim().length < 4) {
+      alert('El PIN debe tener al menos 4 caracteres.');
+      return;
+    }
+
+    settings.pin = newPin.value.trim();
+    newPin.value = '';
+  }
+
+  localStorage.setItem(SET, JSON.stringify(settings));
+  alert('Configuración guardada en este navegador.');
+}
+
+render();
+renderCart();
+</script>
+</body>
+</html>
