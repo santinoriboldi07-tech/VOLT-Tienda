@@ -99,7 +99,9 @@ header{background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filte
 <div class="detail-backdrop" id="detailBackdrop" onclick="if(event.target===this)closeDetails()"><section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailName"><button class="outline small detail-close" onclick="closeDetails()">Cerrar ✕</button><div id="detailContent"></div></section></div>
 <script>
 const KEY='volt_products_v4',SET='volt_settings_v2';
-const pBrand=document.getElementById('pBrand');
+const pBrand = document.getElementById('pBrand');
+const productsEl = document.getElementById('products');
+const filters = document.getElementById('filters');
 const initial=[
 {id:101,brand:'Apple',cat:'Cargadores',name:'Apple Power Adapter',image:'https://macstore.com.pa/cdn/shop/files/20w-usb-c-power-adapter__MU7T2_AV1.png?v=1723051110&width=1445',desc:'Adaptador Apple USB-C de 20 W para carga rápida. Diseño compacto y conexión USB-C; el cable se vende por separado.',price:0,stock:0,icon:'🔌',colors:['Blanco'],details:'Potencia máxima: 20 W. Salida USB-C con tecnología Power Delivery. Permite carga rápida en iPhone 8 o posterior y equipos compatibles. No incluye cable. Verificá el conector de tu dispositivo antes de comprar.'},
 {id:108,brand:'Apple',cat:'Combos',name:'Combo Apple Power Adapter + Lightning',image:'https://i.ebayimg.com/images/g/4EMAAOSwpctnHAhl/s-l1600.jpg',desc:'Combo de adaptador de corriente USB-C de 20 W + cable USB-C a Lightning.',price:0,stock:0,icon:'🔌',colors:['Blanco'],details:'Incluye adaptador de corriente USB-C de 20 W y cable USB-C a Lightning. Verificá que tu iPhone tenga conector Lightning antes de comprar. Consultá precio y disponibilidad.'},
