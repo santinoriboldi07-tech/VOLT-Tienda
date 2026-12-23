@@ -1103,7 +1103,7 @@ async function checkout(){
  if(address.trim())lines.push('Dirección: '+address.trim());
  lines.push('Medio de pago: '+paymentMethod,'','Productos:');items.forEach(x=>lines.push(x.quantity+' x '+x.product_name+(x.color?' ('+x.color+')':'')+' — '+money(Number(x.unit_price)*Number(x.quantity))));
  lines.push('','Subtotal: '+money(subtotal));if(discount>0)lines.push('Descuento por transferencia (10%): -'+money(discount));lines.push('Total a pagar: '+money(total));if(notes.trim())lines.push('Aclaraciones: '+notes.trim());lines.push('','Número de pedido: '+data.id,'Mi pedido quedó pendiente de confirmación.');
- const url='https://wa.me/'+settings.wa.replace(/\\D/g,'')+'?text='+encodeURIComponent(lines.join('\\n'));
+ const url='https://wa.me/'+settings.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(lines.join('\n'));
  if(waWindow)waWindow.location=url;else window.location.href=url;
  cart={};renderCart();closeCart();alert('¡Pedido registrado! Ahora podés enviarlo por WhatsApp para coordinar.');
 }
