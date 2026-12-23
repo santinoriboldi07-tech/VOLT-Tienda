@@ -1085,18 +1085,25 @@ async function checkout(){
  let address='';if(method!=='retiro'){address=prompt('Ingresá la dirección de entrega:')||'';if(!address.trim()){alert('Para el envío necesitamos una dirección.');return}}
  const paymentInput=prompt('¿Cómo vas a pagar? Escribí Efectivo o Transferencia.','Efectivo');if(paymentInput===null)return;const payment=paymentInput.trim().toLowerCase();if(!['efectivo','transferencia'].includes(payment)){alert('Escribí Efectivo o Transferencia.');return}const paymentMethod=payment==='transferencia'?'Transferencia':'Efectivo';
  const notes=prompt('¿Querés agregar alguna aclaración? (Opcional)','')||'';
- let subtotal=0;const items=[];
- for(const item of entries){const p=products.find(x=>x.id===item.id);if(!p||item.qty>p.stock){alert('El stock cambió. Revisá tu carrito.');return}subtotal+=p.price*item.qty;items.push({product_id:String(p.id),product_name:p.name,quantity:item.qty,unit_price:p.price,color:item.color||''});}
- const discount=payment==='transferencia'?Math.round(subtotal*0.10):0;const total=subtotal-discount;const orderNotes='Medio de pago: '+paymentMethod+(notes.trim()?' | Aclaraciones: '+notes.trim():'');
  const waWindow=window.open('about:blank','_blank');
- const payload={customer_name:customer_name.trim(),phone:phone.trim(),delivery_method:method==='retiro'?'Retiro':'Envío',address:address.trim(),notes:orderNotes,items:items,total:total,status:'pending'};
- const {error}=await sbClient.from('orders').insert(payload);
- if(error){if(waWindow)waWindow.close();alert('No se pudo registrar el pedido: '+error.message);return}
+ const orderItems=entries.map(item=>({product_id:String(item.id),quantity:Number(item.qty),color:item.color||''}));
+ const {data,error}=await sbClient.rpc('create_store_order',{
+  p_customer_name:customer_name.trim(),
+  p_phone:phone.trim(),
+  p_delivery_method:method==='retiro'?'retiro':'envio',
+  p_address:address.trim(),
+  p_notes:notes.trim(),
+  p_payment_method:payment,
+  p_items:orderItems
+ });
+ if(error||!data||!data.id){if(waWindow)waWindow.close();alert('No se pudo registrar el pedido: '+(error?.message||'Respuesta inválida del servidor. Revisá el carrito e intentá nuevamente.'));return}
+ const items=Array.isArray(data.items)?data.items:[];
+ const subtotal=Number(data.subtotal)||0,discount=Number(data.discount)||0,total=Number(data.total)||0;
  const lines=['Hola VOLT, acabo de realizar un pedido en la tienda.','','Nombre: '+customer_name.trim(),'Teléfono: '+phone.trim(),'Entrega: '+(method==='retiro'?'Retiro':'Envío')];
  if(address.trim())lines.push('Dirección: '+address.trim());
- lines.push('Medio de pago: '+paymentMethod,'','Productos:');items.forEach(x=>lines.push(x.quantity+' x '+x.product_name+(x.color?' ('+x.color+')':'')+' — '+money(x.unit_price*x.quantity)));
- lines.push('','Subtotal: '+money(subtotal));if(discount>0)lines.push('Descuento por transferencia (10%): -'+money(discount));lines.push('Total a pagar: '+money(total));if(notes.trim())lines.push('Aclaraciones: '+notes.trim());lines.push('','Mi pedido quedó pendiente de confirmación.');
- const url='https://wa.me/'+settings.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(lines.join('\n'));
+ lines.push('Medio de pago: '+paymentMethod,'','Productos:');items.forEach(x=>lines.push(x.quantity+' x '+x.product_name+(x.color?' ('+x.color+')':'')+' — '+money(Number(x.unit_price)*Number(x.quantity))));
+ lines.push('','Subtotal: '+money(subtotal));if(discount>0)lines.push('Descuento por transferencia (10%): -'+money(discount));lines.push('Total a pagar: '+money(total));if(notes.trim())lines.push('Aclaraciones: '+notes.trim());lines.push('','Número de pedido: '+data.id,'Mi pedido quedó pendiente de confirmación.');
+ const url='https://wa.me/'+settings.wa.replace(/\\D/g,'')+'?text='+encodeURIComponent(lines.join('\\n'));
  if(waWindow)waWindow.location=url;else window.location.href=url;
  cart={};renderCart();closeCart();alert('¡Pedido registrado! Ahora podés enviarlo por WhatsApp para coordinar.');
 }
