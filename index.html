@@ -1087,7 +1087,7 @@ async function checkout(){
  const notes=prompt('¿Querés agregar alguna aclaración? (Opcional)','')||'';
  const waWindow=window.open('about:blank','_blank');
  const orderItems=entries.map(item=>({product_id:String(item.id),quantity:Number(item.qty),color:item.color||''}));
- const {data,error}=await sbClient.rpc('create_store_order',{
+ const {data,error}=await sbClient.functions.invoke('store-checkout',{body:{
   p_customer_name:customer_name.trim(),
   p_phone:phone.trim(),
   p_delivery_method:method==='retiro'?'retiro':'envio',
@@ -1095,7 +1095,7 @@ async function checkout(){
   p_notes:notes.trim(),
   p_payment_method:payment,
   p_items:orderItems
- });
+ }});
  if(error||!data||!data.id){if(waWindow)waWindow.close();alert('No se pudo registrar el pedido: '+(error?.message||'Respuesta inválida del servidor. Revisá el carrito e intentá nuevamente.'));return}
  const items=Array.isArray(data.items)?data.items:[];
  const subtotal=Number(data.subtotal)||0,discount=Number(data.discount)||0,total=Number(data.total)||0;
