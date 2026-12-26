@@ -957,12 +957,12 @@ footer{padding:28px 0;font-size:11px}
    </div>
    <div class="checkout-grid">
     <div class="checkout-field"><label for="checkoutDelivery">Forma de entrega *</label><select id="checkoutDelivery" name="delivery_method" required onchange="toggleCheckoutAddress()"><option value="retiro">Retiro en La Emilia</option><option value="envio">Envío a domicilio</option></select></div>
-    <div class="checkout-field"><label for="checkoutPayment">Medio de pago *</label><select id="checkoutPayment" name="payment_method" required><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia (10% de descuento)</option></select></div>
+    <div class="checkout-field"><label for="checkoutPayment">Medio de pago *</label><select id="checkoutPayment" name="payment_method" required onchange="renderCheckoutSummary()"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia (10% de descuento)</option></select></div>
    </div>
    <div class="checkout-field" id="checkoutAddressWrap" hidden><label for="checkoutAddress">Dirección de entrega *</label><input id="checkoutAddress" name="address" autocomplete="street-address" maxlength="180" placeholder="Calle, número, localidad y código postal"></div>
    <div class="checkout-field"><label for="checkoutNotes">Aclaraciones (opcional)</label><textarea id="checkoutNotes" name="notes" maxlength="500" placeholder="Piso, departamento, referencias u otra indicación"></textarea></div>
-   <div class="checkout-summary"><h3>Resumen de tu pedido</h3><div class="checkout-summary-lines" id="checkoutSummaryLines"></div><div class="checkout-summary-total"><span>Total estimado</span><span id="checkoutSummaryTotal">$0</span></div></div>
-   <p class="checkout-help">El pedido quedará pendiente hasta que VOLT confirme disponibilidad, pago y entrega por WhatsApp.</p>
+   <div class="checkout-summary"><h3>Resumen de tu pedido</h3><div class="checkout-summary-lines" id="checkoutSummaryLines"></div><div class="checkout-summary-total"><span>Subtotal</span><span id="checkoutSummarySubtotal">$0</span></div><div class="checkout-summary-total" id="checkoutDiscountRow" hidden><span>Descuento por transferencia (10%)</span><span id="checkoutSummaryDiscount">-$0</span></div><div class="checkout-summary-total"><span>Total estimado</span><span id="checkoutSummaryTotal">$0</span></div></div>
+   <p class="checkout-help">El pedido quedará pendiente hasta que VOLT confirme disponibilidad, pago y entrega por WhatsApp. El envío nacional se cotiza por separado antes de confirmar.</p>
    <p class="checkout-error" id="checkoutError" role="alert" aria-live="polite"></p>
    <div class="checkout-actions"><button class="primary" id="checkoutSubmit" type="submit">Registrar pedido y continuar</button><button class="outline" type="button" onclick="closeCheckout()">Volver al carrito</button></div>
   </form>
@@ -1265,14 +1265,22 @@ function renderCheckoutSummary(){
  const lines=document.getElementById('checkoutSummaryLines');
  const totalEl=document.getElementById('checkoutSummaryTotal');
  if(!lines||!totalEl)return;
- let total=0;
+ let subtotal=0;
  lines.innerHTML=Object.values(cart).map(item=>{
   const p=products.find(x=>String(x.id)===String(item.id));
   if(!p)return '';
-  const qty=Math.max(0,Number(item.qty)||0),line=Number(p.price||0)*qty;total+=line;
+  const qty=Math.max(0,Number(item.qty)||0),line=Number(p.price||0)*qty;subtotal+=line;
   return '<div>'+qty+' × '+esc(p.name)+(item.color?' · '+esc(item.color):'')+' — '+money(line)+'</div>';
  }).filter(Boolean).join('')||'<div>Tu carrito está vacío.</div>';
- totalEl.textContent=money(total);
+ const payment=document.getElementById('checkoutPayment')?.value||'efectivo';
+ const discount=payment==='transferencia'?Math.round(subtotal*0.10):0;
+ const subtotalEl=document.getElementById('checkoutSummarySubtotal');
+ const discountRow=document.getElementById('checkoutDiscountRow');
+ const discountEl=document.getElementById('checkoutSummaryDiscount');
+ if(subtotalEl)subtotalEl.textContent=money(subtotal);
+ if(discountRow)discountRow.hidden=discount<=0;
+ if(discountEl)discountEl.textContent='-'+money(discount);
+ totalEl.textContent=money(Math.max(0,subtotal-discount));
 }
 function openCheckout(){
  if(!Object.keys(cart).length){alert('Tu carrito está vacío.');return}
