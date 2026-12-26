@@ -1448,11 +1448,11 @@ async function submitCheckout(event){
   if(discount>0)lines.push('Descuento por transferencia (10%): -'+money(discount));
   lines.push('Total a pagar: '+money(total));
   if(notes)lines.push('Aclaraciones: '+notes);
-  lines.push('','Número de pedido: '+data.id,'Mi pedido quedó pendiente de confirmación.');
+  lines.push('','Código de seguimiento: '+data.id,'Consultá el estado de tu pedido en: https://santinoriboldi07-tech.github.io/VOLT-Tienda/#envios-contacto','Ingresá el código y el mismo teléfono usado en la compra.','Mi pedido quedó pendiente de confirmación.');
   const url='https://wa.me/'+settings.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(lines.join('\n'));
   if(waWindow){waWindow.location=url;waWindow.opener=null}else window.location.href=url;
   cart={};persistCart();renderCart();closeCheckout();closeCart();
-  alert('¡Pedido registrado! Ahora podés enviarlo por WhatsApp para coordinar.');
+  alert('¡Pedido registrado correctamente!\\n\\nTu código de seguimiento es:\\n'+data.id+'\\n\\nTambién quedó incluido en el mensaje de WhatsApp. Enviá ese mensaje al VOLT STORE para coordinar tu compra.');
  }catch(err){
   if(waWindow)waWindow.close();
   errorEl.textContent='No se pudo registrar el pedido: '+(err?.message||'Error inesperado. Intentá nuevamente.');
