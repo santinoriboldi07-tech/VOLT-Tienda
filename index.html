@@ -1272,6 +1272,7 @@ function renderCheckoutSummary(){
 function openCheckout(){
  if(!Object.keys(cart).length){alert('Tu carrito está vacío.');return}
  if(!sbClient){alert('No se pudo conectar con el servicio de pedidos. Intentá nuevamente en unos minutos.');return}
+ if(!settings.wa){alert('El WhatsApp de VOLT no está configurado. Escribinos desde el botón de consultas antes de realizar el pedido.');return}
  checkoutPreviousFocus=document.activeElement;
  const modal=document.getElementById('checkoutBackdrop');
  if(!modal)return;
@@ -1302,6 +1303,7 @@ async function submitCheckout(event){
  const form=document.getElementById('checkoutForm'),button=document.getElementById('checkoutSubmit'),errorEl=document.getElementById('checkoutError');
  if(!form||!form.reportValidity())return;
  if(!sbClient){errorEl.textContent='No se pudo conectar con el servicio de pedidos. No se realizó ningún cobro.';return}
+ if(!settings.wa){errorEl.textContent='El WhatsApp de VOLT no está configurado. No se registró el pedido.';return}
  const entries=Object.values(cart);
  if(!entries.length){errorEl.textContent='Tu carrito está vacío.';return}
  const customer_name=document.getElementById('checkoutName').value.trim();
