@@ -915,7 +915,75 @@ footer{padding:28px 0;font-size:11px}
 .orders-toolbar input,.orders-toolbar select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px}
 @media(max-width:560px){.orders-toolbar{grid-template-columns:1fr}}
 
-.history-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.history-tools select{min-width:145px}@media(max-width:640px){.history-tools{width:100%}.history-tools select,.history-tools button{flex:1}.admin-top{gap:10px;flex-wrap:wrap}}\n</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+.history-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.history-tools select{min-width:145px}@media(max-width:640px){.history-tools{width:100%}.history-tools select,.history-tools button{flex:1}.admin-top{gap:10px;flex-wrap:wrap}}\n
+
+/* VOLT mobile: gestión de pedidos más clara y controles accesibles */
+:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--blue) 82%,white);
+  outline-offset:2px;
+}
+@media(max-width:640px){
+  .admin-box{overflow-x:hidden}
+  #adminOrders{
+    display:grid;
+    gap:10px;
+    border-top:0;
+    margin-top:12px;
+  }
+  #adminOrders .order-card{
+    min-width:0;
+    margin:0;
+    padding:14px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:var(--bg);
+    overflow-wrap:anywhere;
+  }
+  #adminOrders .order-head{
+    align-items:flex-start;
+    gap:8px;
+  }
+  #adminOrders .order-head>b{
+    min-width:0;
+    overflow-wrap:anywhere;
+    line-height:1.4;
+  }
+  #adminOrders .order-status{
+    flex:0 0 auto;
+    white-space:nowrap;
+  }
+  #adminOrders .order-items{
+    display:grid;
+    gap:2px;
+    padding:7px 0;
+  }
+  #adminOrders .order-items>div{
+    padding:5px 0;
+    border-bottom:1px solid var(--line);
+    overflow-wrap:anywhere;
+  }
+  #adminOrders .order-items>div:last-child{border-bottom:0}
+  #adminOrders .order-foot{
+    align-items:stretch;
+    flex-direction:column;
+    gap:10px;
+  }
+  #adminOrders .order-foot>span{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:8px;
+    width:100%;
+  }
+  #adminOrders .order-foot button{
+    width:100%;
+    min-height:44px;
+    white-space:normal;
+    line-height:1.35;
+    padding:10px 12px;
+  }
+  .orders-toolbar input,.orders-toolbar select{min-height:44px}
+}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="volt-intro" id="voltIntro" aria-label="Bienvenido a VOLT"><div class="volt-storm-clouds" aria-hidden="true"></div><div class="volt-storm-flash" aria-hidden="true"></div><div class="volt-intro-core"><div class="volt-intro-symbol" aria-hidden="true"><svg viewBox="0 0 64 80" fill="none"><path d="M37 3 10 43h18l-3 34 29-45H35l2-29Z" fill="currentColor"/></svg></div><div class="volt-intro-logo">VOL<b>T</b></div><div class="volt-intro-tag">TECNOLOGÍA · ESTILO · VOLT</div><div class="volt-intro-line"></div></div><button class="volt-intro-skip" type="button" onclick="dismissVOLTIntro()">Saltar ✕</button></div>
