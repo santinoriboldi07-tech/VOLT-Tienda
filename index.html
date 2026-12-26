@@ -1068,6 +1068,30 @@ footer{letter-spacing:.025em}
 }
 @media(prefers-reduced-motion:reduce){.volt-marquee-track,.volt-editorial-art .volt-art-bolt{animation:none!important}}
 
+
+/* Hero spacing fix: keep the opening copy comfortably away from the edges */
+.hero.volt-editorial-hero{
+  padding:84px clamp(22px,3.2vw,42px) 78px;
+}
+.volt-hero-copy{min-width:0;padding-inline:2px}
+.volt-hero-copy h1{max-width:660px}
+.volt-hero-copy .lead{max-width:470px}
+@media(max-width:760px){
+  .hero.volt-editorial-hero{
+    padding:46px 20px 34px;
+    gap:26px;
+  }
+  .volt-hero-copy{padding-inline:2px}
+  .volt-hero-copy .eyebrow{max-width:100%;letter-spacing:.1em}
+  .volt-hero-copy h1{margin-top:18px;margin-bottom:20px}
+  .volt-hero-copy .lead{max-width:100%;line-height:1.8}
+  .volt-hero-copy .hero-buttons{gap:10px}
+}
+@media(max-width:360px){
+  .hero.volt-editorial-hero{padding-left:16px;padding-right:16px}
+  .volt-hero-copy h1{font-size:44px}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
