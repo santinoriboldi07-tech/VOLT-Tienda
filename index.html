@@ -983,6 +983,91 @@ footer{padding:28px 0;font-size:11px}
   }
   .orders-toolbar input,.orders-toolbar select{min-height:44px}
 }
+
+/* VOLT / editorial storefront refresh */
+:root{--volt-electric:#49baff;--volt-violet:#8b7bff}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 72% 14%,rgba(48,145,255,.13),transparent 34%),radial-gradient(ellipse at 8% 46%,rgba(106,83,255,.08),transparent 32%)}
+header{height:82px;border-bottom:1px solid color-mix(in srgb,var(--line) 78%,transparent)}
+.brand{font-size:25px;letter-spacing:.2em}
+.brand b{color:var(--volt-electric)}
+nav{gap:30px}
+nav a{font-size:12px;letter-spacing:.045em;transition:color .25s}
+nav a:hover{color:var(--volt-electric)}
+.hero.volt-editorial-hero{position:relative;min-height:610px;padding:84px 0 78px;grid-template-columns:1.08fr .92fr;gap:5.5%;align-items:center}
+.volt-hero-copy{position:relative;z-index:2}
+.volt-hero-copy .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--blue) 30%,var(--line));border-radius:99px;background:color-mix(in srgb,var(--blue) 7%,var(--paper));font-size:10px;letter-spacing:.14em}
+.volt-hero-copy .eyebrow i{width:7px;height:7px;border-radius:50%;background:#55d6a5;box-shadow:0 0 13px #55d6a5;display:inline-block}
+.volt-hero-overline{margin:28px 0 10px;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.23em}
+.volt-hero-copy h1{font-size:clamp(48px,6.2vw,78px);line-height:.99;letter-spacing:-.075em;font-weight:850;margin:0 0 22px}
+.volt-hero-copy h1 span{display:inline-block;color:transparent;background:linear-gradient(100deg,#d8f5ff 0%,#55bdff 43%,#8b7bff 100%);background-clip:text;-webkit-background-clip:text}
+.volt-hero-copy .lead{max-width:480px;font-size:15px;line-height:1.85}
+.volt-hero-copy .hero-buttons{margin-top:28px;gap:12px}
+.volt-hero-copy .hero-buttons .primary{padding:14px 20px;box-shadow:0 9px 30px #258be544}
+.volt-hero-proof{display:flex;align-items:center;gap:10px;margin-top:32px;color:var(--muted);font-size:10px;letter-spacing:.035em}
+.volt-editorial-art{position:relative;isolation:isolate;min-height:440px;aspect-ratio: .92/1;border:1px solid #384765;border-radius:5px 90px 5px 5px;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 46%,#253b65 0%,#121b30 42%,#0a101d 78%)!important;box-shadow:0 35px 90px #0005,inset 0 0 70px #5baeff0b}
+.volt-editorial-art:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff13;pointer-events:none;z-index:-1}
+.volt-art-topline{position:absolute;top:25px;left:28px;right:28px;display:flex;justify-content:space-between;color:#a8c1e5;font-size:9px;letter-spacing:.16em;font-weight:800}
+.volt-art-topline span:last-child{color:#6f88ad}
+.volt-editorial-art .volt-art-glow{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;left:19%;top:22%;background:#319eff;filter:blur(75px);opacity:.25}
+.volt-hero-orbit{position:absolute;border:1px solid #8dcaff25;border-radius:50%;left:12%;top:17%;width:76%;aspect-ratio:1;transform:rotate(-24deg) scaleY(.72)}
+.orbit-two{left:20%;top:25%;width:60%;border-color:#9c91ff38;transform:rotate(36deg) scaleY(.72)}
+.volt-editorial-art .volt-art-bolt{position:absolute;width:34%;height:48%;left:33%;top:22%;filter:drop-shadow(0 0 22px #43b8ff88);animation:voltBoltHover 5s ease-in-out infinite}
+.volt-editorial-art .volt-art-word{position:absolute;left:0;right:0;top:66%;text-align:center;font-size:clamp(55px,8vw,92px);font-weight:950;letter-spacing:.19em;padding-left:.19em;color:#f4f8ff;text-shadow:0 7px 28px #0008}
+.volt-editorial-art .volt-art-word span{color:#53baff}
+.volt-editorial-art .volt-art-caption{position:absolute;top:83%;left:0;right:0;text-align:center;color:#9db9dc;font-size:9px;letter-spacing:.34em}
+.volt-art-index{position:absolute;bottom:23px;left:28px;color:#6985ab;font-size:8px;letter-spacing:.17em}
+@keyframes voltBoltHover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.volt-marquee{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 72%,transparent);padding:15px 0}
+.volt-marquee-track{width:max-content;display:flex;align-items:center;gap:34px;animation:voltMarquee 34s linear infinite;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.24em}
+.volt-marquee-track b{color:var(--blue);font-size:15px}
+@keyframes voltMarquee{to{transform:translateX(-50%)}}
+.benefits{gap:0;margin:36px 0 76px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+.benefits div{border:0;border-right:1px solid var(--line);border-radius:0;padding:22px 24px;background:transparent}
+.benefits div:last-child{border-right:0}
+.benefits b{font-size:13px;letter-spacing:.01em;margin-bottom:3px}
+.benefits span{font-size:11px;line-height:1.6}
+section.block{padding:36px 0 68px}
+.section-head{margin-bottom:28px}
+.section-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.055em}
+.section-head p{font-size:13px;max-width:620px}
+#catalogo .eyebrow{font-size:10px;letter-spacing:.2em}
+.catalog-search{border-radius:12px!important;background:var(--paper)!important;border-color:var(--line)!important}
+.filters button{font-size:10px;letter-spacing:.045em;padding:9px 16px}
+.products{gap:18px}
+.product{border-radius:15px;padding:12px;background:color-mix(in srgb,var(--paper) 96%,var(--blue));border-color:color-mix(in srgb,var(--line) 82%,transparent);box-shadow:0 8px 26px #00000012}
+.product:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 22px 50px #0004}
+.product .visual{border-radius:10px;min-height:190px}
+.product .category{font-size:9px;letter-spacing:.17em}
+.product h3{font-size:15px;letter-spacing:-.025em}
+.product .price{font-size:22px;letter-spacing:-.04em}
+.product .add{border-radius:9px;padding:12px;font-size:12px}
+.product .details-button,.product .ask{border-radius:9px;font-size:11px}
+.why article,.info-card{border-radius:14px}
+.cta{position:relative;overflow:hidden;border:1px solid #42618b;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#28578c 0%,#17243a 65%);padding:58px 22px}
+.cta h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em}
+footer{letter-spacing:.025em}
+@media(max-width:760px){
+ header{height:70px}.brand{font-size:21px}
+ .hero.volt-editorial-hero{min-height:0;padding:54px 0 42px;grid-template-columns:1fr;gap:30px}
+ .volt-hero-overline{margin-top:22px}
+ .volt-hero-copy h1{font-size:clamp(46px,12vw,66px)}
+ .volt-hero-copy .lead{font-size:14px}
+ .volt-editorial-art{min-height:0;width:100%;aspect-ratio:1.12/1;border-radius:5px 54px 5px 5px}
+ .volt-editorial-art .volt-art-bolt{top:17%;height:48%}
+ .volt-editorial-art .volt-art-word{top:65%;font-size:clamp(58px,17vw,82px)}
+ .volt-editorial-art .volt-art-caption{top:83%;font-size:8px}
+ .volt-hero-proof{font-size:9px;flex-wrap:wrap;margin-top:24px}
+ .benefits{grid-template-columns:1fr;margin:26px 0 48px}
+ .benefits div{border-right:0;border-bottom:1px solid var(--line);padding:16px 18px}
+ .benefits div:last-child{border-bottom:0}
+ .volt-marquee-track{gap:24px}
+ section.block{padding:28px 0 48px}
+ .products{gap:11px}
+ .product{padding:9px}
+ .product .visual{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.volt-marquee-track,.volt-editorial-art .volt-art-bolt{animation:none!important}}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -1005,7 +1090,8 @@ footer{padding:28px 0;font-size:11px}
 </script>
 <header><div class="wrap"><a class="brand" href="#inicio" style="text-decoration:none;color:inherit">VOL<b>T</b></a><nav><a href="#catalogo">Catálogo</a><a href="#nosotros">Por qué VOLT</a><a href="#envios-contacto">Envíos</a></nav><div class="actions"><a class="location-shortcut" href="#ubicacion" aria-label="Ver ubicación de VOLT STORE" title="Ubicación: La Emilia"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></a><button class="outline small" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar tema">☀️ Tema claro</button><button class="outline small" onclick="openAdmin()">Administrar</button></div><button class="primary small cart-button" onclick="openCart()" aria-label="Abrir carrito de compras"><svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-label">Carrito</span><span id="cartCount" class="cart-count" aria-live="polite">0</span></button></div></header>
 <main class="wrap">
-<section class="hero" id="inicio"><div><span class="eyebrow">TECNOLOGÍA PARA TODOS LOS DÍAS</span><h1>Tu tecnología,<br>tus accesorios,<br><span>tu estilo.</span></h1><p class="lead">Explorá tecnología, hogar, moda, belleza y mucho más. Comprá fácil, recibí tus productos con envío local gratis en La Emilia o coordiná envíos a cualquier punto del país.</p><div class="hero-buttons"><a class="btn primary" href="#catalogo">Explorar productos ↗</a><a class="btn outline" href="#nosotros">Conocé VOLT</a></div></div><div class="hero-image" role="img" aria-label="Rayo y logotipo VOLT"><div class="volt-hero-art"><div class="volt-art-glow"></div><svg class="volt-art-bolt" viewBox="0 0 120 160" aria-hidden="true"><path d="M72 5 18 88h37l-8 67 57-91H67z" fill="url(#voltBoltGradient)"/><defs><linearGradient id="voltBoltGradient" x1="18" y1="5" x2="104" y2="155" gradientUnits="userSpaceOnUse"><stop stop-color="#9be5ff"/><stop offset=".48" stop-color="#39a9f5"/><stop offset="1" stop-color="#1676d2"/></linearGradient></defs></svg><div class="volt-art-word">VOL<span>T</span></div><div class="volt-art-caption">TECNOLOGÍA · ESTILO · VOLT</div></div></div></section>
+<section class="hero volt-editorial-hero" id="inicio"><div class="volt-hero-copy"><span class="eyebrow"><i></i> OBJETOS QUE ELEVAN TU DÍA</span><p class="volt-hero-overline">DESCUBRÍ LA NUEVA EXPERIENCIA VOLT</p><h1>Elegí lo que<br>te mueve.<br><span>Viví en modo VOLT.</span></h1><p class="lead">Tecnología, accesorios y nuevos favoritos para acompañar tu ritmo. Encontrá eso que estabas buscando y hacelo parte de tu día.</p><div class="hero-buttons"><a class="btn primary" href="#catalogo">Explorar colección <span aria-hidden="true">↗</span></a><a class="btn outline" href="#nosotros">Conocé la experiencia</a></div><div class="volt-hero-proof"><span>✦ Selección de productos</span><span>·</span><span>Compra simple y atención directa</span></div></div><div class="hero-image volt-editorial-art" role="img" aria-label="Identidad visual VOLT con rayo azul"><div class="volt-art-topline"><span>VOLT / 001</span><span>TECNOLOGÍA · ESTILO</span></div><div class="volt-hero-orbit orbit-one"></div><div class="volt-hero-orbit orbit-two"></div><div class="volt-art-glow"></div><svg class="volt-art-bolt" viewBox="0 0 120 160" aria-hidden="true"><path d="M72 5 18 88h37l-8 67 57-91H67z" fill="url(#voltBoltGradient)"/><defs><linearGradient id="voltBoltGradient" x1="18" y1="5" x2="104" y2="155" gradientUnits="userSpaceOnUse"><stop stop-color="#d8f5ff"/><stop offset=".42" stop-color="#50c1ff"/><stop offset="1" stop-color="#1768df"/></linearGradient></defs></svg><div class="volt-art-word">VOL<span>T</span></div><div class="volt-art-caption">FIND YOUR EVERYDAY FAVORITE</div><div class="volt-art-index">BUEN DISEÑO. BUENA ELECCIÓN. VOLT.</div></div></section>
+<div class="volt-marquee" aria-label="Tecnología, estilo y favoritos"><div class="volt-marquee-track"><span>TECNOLOGÍA</span><b>✳</b><span>ACCESORIOS</span><b>✳</b><span>ESTILO</span><b>✳</b><span>NUEVOS FAVORITOS</span><b>✳</b><span>TECNOLOGÍA</span><b>✳</b><span>ACCESORIOS</span><b>✳</b><span>ESTILO</span><b>✳</b><span>NUEVOS FAVORITOS</span><b>✳</b></div></div>
 <div class="benefits"><div><b>✦ Variedad para elegir</b><span>Accesorios y colores para distintos estilos.</span></div><div><b>✓ Compra simple</b><span>Armá tu carrito y consultá por WhatsApp.</span></div><div><b>♡ Atención personalizada</b><span>Te ayudamos antes de confirmar tu pedido.</span></div></div>
 <section class="block" id="catalogo"><div class="section-head"><div><span class="eyebrow">NUESTRO CATÁLOGO</span><h2>Encontrá tu próximo favorito.</h2><p>Explorá tecnología, hogar, moda, belleza y mucho más. Filtrá por categoría, guardá favoritos y encontrá lo que buscás.</p></div></div><div class="catalog-search"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Buscar productos, marcas o categorías..." aria-label="Buscar productos" oninput="setSearch(this.value)"><button type="button" id="clearSearch" onclick="clearSearch()" aria-label="Limpiar búsqueda">✕</button></div><div class="filters" id="filters" aria-label="Filtrar catálogo por marca o categoría"></div><div class="catalog-toolbar"><label for="sortProducts">Ordenar por</label><select id="sortProducts" aria-label="Ordenar productos" onchange="setSort(this.value)"><option value="featured">Destacados</option><option value="price-asc">Precio: menor a mayor</option><option value="price-desc">Precio: mayor a menor</option><option value="newest">Novedades</option><option value="name">Nombre: A–Z</option></select><button type="button" class="outline favorites-filter" id="favoritesToggle" onclick="toggleFavoritesFilter()" aria-pressed="false">♡ Mis favoritos <span id="favoritesCount">0</span></button></div><div class="products" id="products"></div></section>
 <section class="block" id="nosotros"><div class="section-head"><div><span class="eyebrow">LA EXPERIENCIA VOLT</span><h2>Lo que necesitás, sin complicaciones.</h2><p>Una forma simple de encontrar accesorios útiles, funcionales y con estilo.</p></div></div><div class="why"><article><h3>Variedad</h3><p>Opciones para distintos dispositivos, necesidades y preferencias.</p></article><article><h3>Información clara</h3><p>Consultá características, colores y disponibilidad antes de comprar.</p></article><article><h3>Atención directa</h3><p>Prepará tu pedido y coordiná los detalles por WhatsApp.</p></article></div></section>
