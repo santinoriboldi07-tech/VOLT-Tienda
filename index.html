@@ -1819,7 +1819,7 @@ function exportVOLTSalesCSV(){
  });
  const rows=orders.map(o=>[
   o.id,new Date(o.created_at).toLocaleString('es-AR'),o.customer_name,o.phone,
-  o.delivery_method,o.address,o.payment_method,
+  o.delivery_method,o.address,(String(o.notes||'').match(/Medio de pago:\\s*([^|]+)/i)||[])[1]?.trim()||'',
   (Array.isArray(o.items)?o.items:[]).map(i=>i.quantity+' x '+i.product_name+(i.color?' ('+i.color+')':'')).join(' | '),
   o.subtotal??'',o.discount??'',o.total??'',o.status,o.notes||''
  ]);
