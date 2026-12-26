@@ -886,6 +886,30 @@ footer{padding:28px 0;font-size:11px}
  html{scroll-behavior:auto!important}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Checkout VOLT: formulario accesible, claro y adaptable */
+.checkout-backdrop{display:none;position:fixed;inset:0;z-index:30;background:#020611c9;backdrop-filter:blur(7px);padding:18px;overflow:auto;align-items:center;justify-content:center}
+.checkout-backdrop.open{display:flex}
+.checkout-modal{width:min(620px,100%);max-height:94dvh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 25px 80px #0008}
+.checkout-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.checkout-head h2{margin:3px 0;font-size:26px;letter-spacing:-.04em}
+.checkout-head p{margin:0;color:var(--muted);font-size:13px}
+.checkout-form{display:grid;gap:13px}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkout-field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}
+.checkout-field input,.checkout-field select,.checkout-field textarea{width:100%;min-height:44px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.checkout-field textarea{min-height:78px;resize:vertical}
+.checkout-summary{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:13px}
+.checkout-summary h3{font-size:13px;margin:0 0 8px}
+.checkout-summary-lines{display:grid;gap:5px;color:var(--muted);font-size:12px}
+.checkout-summary-total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px;margin-top:9px;font-weight:900}
+.checkout-error{color:#c03939;font-size:12px;margin:0;min-height:18px}
+.checkout-actions{display:flex;gap:9px;flex-wrap:wrap}
+.checkout-actions button{flex:1;min-width:130px}
+.checkout-help{font-size:11px;color:var(--muted);margin:0}
+:root[data-theme="dark"] .checkout-field input,:root[data-theme="dark"] .checkout-field select,:root[data-theme="dark"] .checkout-field textarea{background:#101827;color:var(--ink);border-color:var(--line)}
+@media(max-width:560px){.checkout-backdrop{padding:9px}.checkout-modal{padding:16px;border-radius:17px}.checkout-grid{grid-template-columns:1fr}.checkout-head h2{font-size:22px}}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -916,7 +940,30 @@ footer{padding:28px 0;font-size:11px}
 <section class="info-section" id="ayuda"><div class="wrap"><div class="section-head"><div><span class="eyebrow">COMPRA TRANQUILA</span><h2>Información clara antes de comprar.</h2><p>Conocé cómo coordinamos pagos, entregas y consultas.</p></div></div><div class="info-grid"><article class="info-card"><h3>Envíos y retiros</h3><ul><li>Envío local gratis dentro de La Emilia, coordinando día y horario.</li><li>Envíos al resto del país: costo y transportista a coordinar antes de confirmar.</li><li>También podés elegir retiro coordinado.</li></ul></article><article class="info-card"><h3>Pagos</h3><ul><li>Efectivo o transferencia bancaria, según coordinación.</li><li>10% de descuento por transferencia.</li><li>El pedido se confirma una vez acordados los detalles.</li></ul></article><article class="info-card"><h3>Cambios, devoluciones y garantía</h3><p>Antes de confirmar, consultá las condiciones aplicables al producto, su garantía y el procedimiento de cambios o devoluciones. Las condiciones se informarán claramente junto con la operación. No se prometen coberturas o plazos que no hayan sido confirmados para cada artículo.</p></article><article class="info-card"><h3>Preguntas frecuentes</h3><details><summary>¿Los productos tienen stock inmediato?</summary><p>La disponibilidad se muestra en cada publicación, pero se confirma al coordinar el pedido.</p></details><details><summary>¿Cuánto cuesta el envío nacional?</summary><p>Depende del destino, peso y transportista. Te informaremos el costo antes de confirmar la compra.</p></details><details><summary>¿Puedo consultar por un producto agotado?</summary><p>Sí. Usá el botón de aviso o WhatsApp para pedir que te contacten cuando vuelva a estar disponible.</p></details><details><summary>¿Cómo coordino un retiro?</summary><p>El retiro es coordinado previamente. No contamos con atención presencial sin cita.</p></details></article></div></div></section><section class="block" id="ubicacion"><div class="section-head"><div><span class="eyebrow">DÓNDE ESTAMOS</span><h2>VOLT STORE está en La Emilia.</h2><p>Estamos en la zona de La Emilia, partido de San Nicolás de los Arroyos, Buenos Aires.</p></div></div><div class="location-card"><div class="location-info"><div class="location-pin" aria-hidden="true">📍</div><h3>La Emilia, Buenos Aires</h3><p>Nuestra ubicación comercial de referencia. No publicamos una dirección particular. Para coordinar un retiro presencial, contactanos previamente.</p><div class="location-actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=La+Emilia%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a><a class="btn outline" href="#envios-contacto">Ver envíos</a></div></div><iframe class="location-map" title="Mapa de ubicación de VOLT STORE en La Emilia, Buenos Aires" src="https://www.google.com/maps?q=La+Emilia%2C+Buenos+Aires%2C+Argentina&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section>
 <section class="block" id="envios-contacto"><div class="section-head"><div><span class="eyebrow">COMPRÁ CON CONFIANZA</span><h2>Envíos y medios de pago</h2><p>Coordiná tu compra directamente con VOLT.</p></div></div><div class="why"><article><h3>🚚 Envíos locales gratis</h3><p>Entrega sin cargo dentro de La Emilia. Coordinamos día y horario por WhatsApp.</p></article><article><h3>📦 Envíos a todo el país</h3><p>Llegamos a cualquier provincia de Argentina. El costo y la modalidad del transporte se cotizan y coordinan antes de confirmar el pedido.</p></article><article><h3>💵 Medios de pago</h3><p>Podés abonar en efectivo o por transferencia bancaria. Tenés 10% de descuento pagando por transferencia.</p></article></div><div style="text-align:center;margin-top:22px"><a class="btn primary" href="#" onclick="contactVOLT();return false">💬 Contactar por WhatsApp</a></div></section>
 </main><footer><div class="wrap">© 2026 VOLT · Accesorios de tecnología. · <a href="#ubicacion" style="color:inherit;text-decoration:none">La Emilia, Buenos Aires</a></div></footer>
-<div class="shade" id="shade" onclick="closeCart()" aria-hidden="true"></div><aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" tabindex="-1"><div class="drawer-head"><h2 id="cartDrawerTitle">Tu carrito</h2><button class="outline small" type="button" onclick="closeCart()">Cerrar ✕</button></div><div class="cart-items" id="cartItems" aria-live="polite" aria-relevant="additions removals text"></div><div class="total"><span>Total estimado</span><span id="cartTotal" role="status" aria-live="polite">$0</span></div><button class="primary" onclick="checkout()">🛒 Continuar por WhatsApp</button><button class="cart-whatsapp" type="button" onclick="askCartWhatsApp()" aria-label="Consultar por WhatsApp los productos de tu carrito">Consultar carrito por WhatsApp</button><button class="outline" style="width:100%;margin-top:9px" onclick="closeCart()">Seguir comprando</button><p style="font-size:11px;color:var(--muted);text-align:center">El pedido se registra como pendiente y se coordina por WhatsApp.</p></aside>
+<div class="shade" id="shade" onclick="closeCart()" aria-hidden="true"></div><aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" tabindex="-1"><div class="drawer-head"><h2 id="cartDrawerTitle">Tu carrito</h2><button class="outline small" type="button" onclick="closeCart()">Cerrar ✕</button></div><div class="cart-items" id="cartItems" aria-live="polite" aria-relevant="additions removals text"></div><div class="total"><span>Total estimado</span><span id="cartTotal" role="status" aria-live="polite">$0</span></div><button class="primary" onclick="openCheckout()">🛒 Continuar con la compra</button><button class="cart-whatsapp" type="button" onclick="askCartWhatsApp()" aria-label="Consultar por WhatsApp los productos de tu carrito">Consultar carrito por WhatsApp</button><button class="outline" style="width:100%;margin-top:9px" onclick="closeCart()">Seguir comprando</button><p style="font-size:11px;color:var(--muted);text-align:center">El pedido se registra como pendiente y se coordina por WhatsApp.</p></aside>
+
+<div class="checkout-backdrop" id="checkoutBackdrop" aria-hidden="true">
+ <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" tabindex="-1">
+  <div class="checkout-head"><div><span class="eyebrow">ÚLTIMO PASO</span><h2 id="checkoutTitle">Completá tu pedido</h2><p>Dejanos tus datos para registrar la compra.</p></div><button class="outline small" type="button" onclick="closeCheckout()">Cerrar ✕</button></div>
+  <form class="checkout-form" id="checkoutForm" onsubmit="submitCheckout(event)">
+   <div class="checkout-grid">
+    <div class="checkout-field"><label for="checkoutName">Nombre y apellido *</label><input id="checkoutName" name="customer_name" autocomplete="name" maxlength="90" required placeholder="Tu nombre completo"></div>
+    <div class="checkout-field"><label for="checkoutPhone">Teléfono *</label><input id="checkoutPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" required placeholder="Ej. 336 1234567"></div>
+   </div>
+   <div class="checkout-grid">
+    <div class="checkout-field"><label for="checkoutDelivery">Forma de entrega *</label><select id="checkoutDelivery" name="delivery_method" required onchange="toggleCheckoutAddress()"><option value="retiro">Retiro en La Emilia</option><option value="envio">Envío a domicilio</option></select></div>
+    <div class="checkout-field"><label for="checkoutPayment">Medio de pago *</label><select id="checkoutPayment" name="payment_method" required><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia (10% de descuento)</option></select></div>
+   </div>
+   <div class="checkout-field" id="checkoutAddressWrap" hidden><label for="checkoutAddress">Dirección de entrega *</label><input id="checkoutAddress" name="address" autocomplete="street-address" maxlength="180" placeholder="Calle, número, localidad y código postal"></div>
+   <div class="checkout-field"><label for="checkoutNotes">Aclaraciones (opcional)</label><textarea id="checkoutNotes" name="notes" maxlength="500" placeholder="Piso, departamento, referencias u otra indicación"></textarea></div>
+   <div class="checkout-summary"><h3>Resumen de tu pedido</h3><div class="checkout-summary-lines" id="checkoutSummaryLines"></div><div class="checkout-summary-total"><span>Total estimado</span><span id="checkoutSummaryTotal">$0</span></div></div>
+   <p class="checkout-help">El pedido quedará pendiente hasta que VOLT confirme disponibilidad, pago y entrega por WhatsApp.</p>
+   <p class="checkout-error" id="checkoutError" role="alert" aria-live="polite"></p>
+   <div class="checkout-actions"><button class="primary" id="checkoutSubmit" type="submit">Registrar pedido y continuar</button><button class="outline" type="button" onclick="closeCheckout()">Volver al carrito</button></div>
+  </form>
+ </section>
+</div>
+
 <div class="admin" id="admin"><div class="admin-box"><div class="admin-top"><div><span class="eyebrow">GESTIÓN DE LA TIENDA</span><h2>Panel de administración</h2></div><button class="outline small" onclick="closeAdmin()">Cerrar ✕</button></div><div id="loginView" class="login"><p>Iniciá sesión con tu usuario administrador de VOLT.</p><input type="email" id="adminEmail" aria-label="Correo electrónico de administrador" placeholder="Correo electrónico" autocomplete="username"><input type="password" id="adminPassword" aria-label="Contraseña de administrador" placeholder="Contraseña" autocomplete="current-password"><button class="primary" style="width:100%" onclick="loginAdmin()">Ingresar</button><button class="outline" style="width:100%;margin-top:8px" onclick="sendRecoveryEmail()">Olvidé mi contraseña</button><p id="loginError" style="color:#c03939;font-size:12px"></p></div><div id="recoveryView" class="login hidden"><h3>Crear nueva contraseña</h3><p>Ingresá tu nueva contraseña para tu cuenta de VOLT.</p><input type="password" id="newPassword" aria-label="Nueva contraseña" placeholder="Nueva contraseña" autocomplete="new-password" minlength="8"><input type="password" id="confirmPassword" aria-label="Confirmar nueva contraseña" placeholder="Confirmar contraseña" autocomplete="new-password" minlength="8"><button class="primary" style="width:100%" onclick="saveNewPassword()">Guardar nueva contraseña</button><p id="recoveryError" style="color:#c03939;font-size:12px"></p></div><div id="adminView" class="hidden"><div class="notice">Inventario sincronizado con Supabase. Los cambios se guardan en la base de datos y se reflejan en los dispositivos que visiten la tienda.</div><button class="outline small" style="margin:0 0 14px" onclick="logoutAdmin()">Cerrar sesión</button><section class="volt-ai-panel" id="voltAIPanel">
 <div class="volt-ai-head"><div><span class="volt-ai-kicker">ASISTENTE COMERCIAL</span><h3>✦ VOLT AI</h3><p>Tu centro de análisis y marketing orgánico.</p></div><span class="volt-ai-status">● MODO $0</span></div>
 <div class="volt-ai-grid">
@@ -1184,7 +1231,7 @@ function renderCart(){
 }
 function changeQty(key,delta){const item=cart[key];if(!item)return;const amount=Number(delta);if(!Number.isFinite(amount)||amount===0)return;const p=products.find(x=>String(x.id)===String(item.id));if(!p){if(amount<0)delete cart[key];persistCart();renderCart();return}const next=Number(item.qty)+amount;if(next<=0)delete cart[key];else if(amount>0&&next<=Number(p.stock))item.qty=next;else if(amount>0){alert('No hay stock suficiente.');return}else item.qty=next;persistCart();renderCart()}
 let cartPreviousFocus=null;function openCart(){if(!drawer.classList.contains('open'))cartPreviousFocus=document.activeElement;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');shade.classList.add('show');renderCart();const closeButton=drawer.querySelector('.drawer-head button');if(closeButton)closeButton.focus()}function closeCart(){if(!drawer.classList.contains('open'))return;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');shade.classList.remove('show');if(cartPreviousFocus&&typeof cartPreviousFocus.focus==='function'&&cartPreviousFocus.isConnected)cartPreviousFocus.focus();cartPreviousFocus=null}function trapDialogFocus(event,dialog){if(event.key!=='Tab'||!dialog)return;const focusable=[...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length>0&&!el.hasAttribute('hidden'));if(!focusable.length){event.preventDefault();dialog.focus();return}const first=focusable[0],last=focusable[focusable.length-1],active=document.activeElement;if(event.shiftKey&&(active===first||!dialog.contains(active))){event.preventDefault();last.focus()}else if(!event.shiftKey&&(active===last||!dialog.contains(active))){event.preventDefault();first.focus()}}
-document.addEventListener('keydown',event=>{const detail=document.getElementById('detailBackdrop');if(event.key==='Escape'){if(detail.classList.contains('open'))closeDetails();else if(drawer.classList.contains('open'))closeCart();return}if(detail.classList.contains('open'))trapDialogFocus(event,detail);else if(drawer.classList.contains('open'))trapDialogFocus(event,drawer)});
+document.addEventListener('keydown',event=>{const detail=document.getElementById('detailBackdrop');if(event.key==='Escape'){const checkoutModal=document.getElementById('checkoutBackdrop');if(checkoutModal?.classList.contains('open'))closeCheckout();else if(detail.classList.contains('open'))closeDetails();else if(drawer.classList.contains('open'))closeCart();return}const checkoutModal=document.getElementById('checkoutBackdrop');if(checkoutModal?.classList.contains('open'))trapDialogFocus(event,checkoutModal);else if(detail.classList.contains('open'))trapDialogFocus(event,detail);else if(drawer.classList.contains('open'))trapDialogFocus(event,drawer)});
 function askProduct(id){const p=products.find(x=>x.id===id);if(!p)return;if(!settings.wa){alert('Primero configurá el WhatsApp de la tienda desde Administrar → Configuración.');return}const color=selectedColors[id]||'';const msg=p.stock<=0?`Hola VOLT, quiero que me avisen cuando vuelva a estar disponible ${p.name}${color?' en color '+color:''}.`:`Hola VOLT, quiero consultar por ${p.name}${color?' en color '+color:''}. ¿Me pasan precio y disponibilidad?`;window.open('https://wa.me/'+settings.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');}
 function askCartWhatsApp(){
  const entries=Object.values(cart);
@@ -1207,39 +1254,99 @@ function askCartWhatsApp(){
  const opened=window.open(url,'_blank');
  if(opened) opened.opener=null; else window.location.href=url;
 }
-async function checkout(){
- const entries=Object.values(cart);
- if(!entries.length){alert('Tu carrito está vacío.');return}
- if(!settings.wa){alert('Primero configurá el WhatsApp de la tienda desde Administrar → Configuración.');return}
- const customer_name=prompt('¿Cuál es tu nombre completo?');if(customer_name===null)return;if(!customer_name.trim()){alert('Ingresá tu nombre.');return}
- const phone=prompt('¿Cuál es tu número de teléfono?');if(phone===null)return;if(!phone.trim()){alert('Ingresá tu teléfono.');return}
- const delivery_method=prompt('¿Cómo querés recibir tu pedido? Escribí Retiro o Envío.','Retiro');if(delivery_method===null)return;
- const method=delivery_method.trim().toLowerCase();if(!['retiro','envio','envío'].includes(method)){alert('Escribí Retiro o Envío.');return}
- let address='';if(method!=='retiro'){address=prompt('Ingresá la dirección de entrega:')||'';if(!address.trim()){alert('Para el envío necesitamos una dirección.');return}}
- const paymentInput=prompt('¿Cómo vas a pagar? Escribí Efectivo o Transferencia.','Efectivo');if(paymentInput===null)return;const payment=paymentInput.trim().toLowerCase();if(!['efectivo','transferencia'].includes(payment)){alert('Escribí Efectivo o Transferencia.');return}const paymentMethod=payment==='transferencia'?'Transferencia':'Efectivo';
- const notes=prompt('¿Querés agregar alguna aclaración? (Opcional)','')||'';
- const waWindow=window.open('about:blank','_blank');
- const orderItems=entries.map(item=>({product_id:String(item.id),quantity:Number(item.qty),color:item.color||''}));
- const {data,error}=await sbClient.functions.invoke('store-checkout',{body:{
-  p_customer_name:customer_name.trim(),
-  p_phone:phone.trim(),
-  p_delivery_method:method==='retiro'?'retiro':'envio',
-  p_address:address.trim(),
-  p_notes:notes.trim(),
-  p_payment_method:payment,
-  p_items:orderItems
- }});
- if(error||!data||!data.id){if(waWindow)waWindow.close();alert('No se pudo registrar el pedido: '+(error?.message||'Respuesta inválida del servidor. Revisá el carrito e intentá nuevamente.'));return}
- const items=Array.isArray(data.items)?data.items:[];
- const subtotal=Number(data.subtotal)||0,discount=Number(data.discount)||0,total=Number(data.total)||0;
- const lines=['Hola VOLT, acabo de realizar un pedido en la tienda.','','Nombre: '+customer_name.trim(),'Teléfono: '+phone.trim(),'Entrega: '+(method==='retiro'?'Retiro':'Envío')];
- if(address.trim())lines.push('Dirección: '+address.trim());
- lines.push('Medio de pago: '+paymentMethod,'','Productos:');items.forEach(x=>lines.push(x.quantity+' x '+x.product_name+(x.color?' ('+x.color+')':'')+' — '+money(Number(x.unit_price)*Number(x.quantity))));
- lines.push('','Subtotal: '+money(subtotal));if(discount>0)lines.push('Descuento por transferencia (10%): -'+money(discount));lines.push('Total a pagar: '+money(total));if(notes.trim())lines.push('Aclaraciones: '+notes.trim());lines.push('','Número de pedido: '+data.id,'Mi pedido quedó pendiente de confirmación.');
- const url='https://wa.me/'+settings.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(lines.join('\n'));
- if(waWindow)waWindow.location=url;else window.location.href=url;
- cart={};renderCart();closeCart();alert('¡Pedido registrado! Ahora podés enviarlo por WhatsApp para coordinar.');
+
+let checkoutPreviousFocus=null;
+function renderCheckoutSummary(){
+ const lines=document.getElementById('checkoutSummaryLines');
+ const totalEl=document.getElementById('checkoutSummaryTotal');
+ if(!lines||!totalEl)return;
+ let total=0;
+ lines.innerHTML=Object.values(cart).map(item=>{
+  const p=products.find(x=>String(x.id)===String(item.id));
+  if(!p)return '';
+  const qty=Math.max(0,Number(item.qty)||0),line=Number(p.price||0)*qty;total+=line;
+  return '<div>'+qty+' × '+esc(p.name)+(item.color?' · '+esc(item.color):'')+' — '+money(line)+'</div>';
+ }).filter(Boolean).join('')||'<div>Tu carrito está vacío.</div>';
+ totalEl.textContent=money(total);
 }
+function openCheckout(){
+ if(!Object.keys(cart).length){alert('Tu carrito está vacío.');return}
+ if(!sbClient){alert('No se pudo conectar con el servicio de pedidos. Intentá nuevamente en unos minutos.');return}
+ checkoutPreviousFocus=document.activeElement;
+ const modal=document.getElementById('checkoutBackdrop');
+ if(!modal)return;
+ document.getElementById('checkoutError').textContent='';
+ document.getElementById('checkoutForm').reset();
+ toggleCheckoutAddress();
+ renderCheckoutSummary();
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+ document.getElementById('checkoutName').focus();
+}
+function closeCheckout(){
+ const modal=document.getElementById('checkoutBackdrop');
+ if(!modal||!modal.classList.contains('open'))return;
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+ if(checkoutPreviousFocus&&checkoutPreviousFocus.isConnected)checkoutPreviousFocus.focus();
+ checkoutPreviousFocus=null;
+}
+function toggleCheckoutAddress(){
+ const delivery=document.getElementById('checkoutDelivery');
+ const wrap=document.getElementById('checkoutAddressWrap');
+ const address=document.getElementById('checkoutAddress');
+ const needsAddress=delivery&&delivery.value==='envio';
+ if(wrap)wrap.hidden=!needsAddress;
+ if(address){address.required=!!needsAddress;if(!needsAddress)address.value=''}
+}
+async function submitCheckout(event){
+ event.preventDefault();
+ const form=document.getElementById('checkoutForm'),button=document.getElementById('checkoutSubmit'),errorEl=document.getElementById('checkoutError');
+ if(!form||!form.reportValidity())return;
+ if(!sbClient){errorEl.textContent='No se pudo conectar con el servicio de pedidos. No se realizó ningún cobro.';return}
+ const entries=Object.values(cart);
+ if(!entries.length){errorEl.textContent='Tu carrito está vacío.';return}
+ const customer_name=document.getElementById('checkoutName').value.trim();
+ const phone=document.getElementById('checkoutPhone').value.trim();
+ const delivery_method=document.getElementById('checkoutDelivery').value;
+ const address=document.getElementById('checkoutAddress').value.trim();
+ const payment=document.getElementById('checkoutPayment').value;
+ const notes=document.getElementById('checkoutNotes').value.trim();
+ if(customer_name.length<3){errorEl.textContent='Ingresá tu nombre completo.';return}
+ if(phone.replace(/\D/g,'').length<8){errorEl.textContent='Revisá el número de teléfono.';return}
+ if(delivery_method==='envio'&&address.length<5){errorEl.textContent='Completá una dirección de entrega válida.';return}
+ const waWindow=window.open('about:blank','_blank');
+ button.disabled=true;button.textContent='Registrando pedido…';errorEl.textContent='';
+ try{
+  const orderItems=entries.map(item=>({product_id:String(item.id),quantity:Number(item.qty),color:item.color||''}));
+  const result=await sbClient.functions.invoke('store-checkout',{body:{
+   p_customer_name:customer_name,p_phone:phone,p_delivery_method:delivery_method,
+   p_address:address,p_notes:notes,p_payment_method:payment,p_items:orderItems
+  }});
+  const data=result.data,error=result.error;
+  if(error||!data||!data.id)throw new Error(error?.message||'El servidor no confirmó el pedido. Revisá los datos e intentá nuevamente.');
+  const items=Array.isArray(data.items)?data.items:[];
+  const subtotal=Number(data.subtotal)||0,discount=Number(data.discount)||0,total=Number(data.total)||0;
+  const paymentLabel=payment==='transferencia'?'Transferencia':'Efectivo';
+  const lines=['Hola VOLT, acabo de realizar un pedido en la tienda.','','Nombre: '+customer_name,'Teléfono: '+phone,'Entrega: '+(delivery_method==='retiro'?'Retiro en La Emilia':'Envío')];
+  if(address)lines.push('Dirección: '+address);
+  lines.push('Medio de pago: '+paymentLabel,'','Productos:');
+  items.forEach(x=>lines.push(x.quantity+' x '+x.product_name+(x.color?' ('+x.color+')':'')+' — '+money(Number(x.unit_price)*Number(x.quantity))));
+  lines.push('','Subtotal: '+money(subtotal));
+  if(discount>0)lines.push('Descuento por transferencia (10%): -'+money(discount));
+  lines.push('Total a pagar: '+money(total));
+  if(notes)lines.push('Aclaraciones: '+notes);
+  lines.push('','Número de pedido: '+data.id,'Mi pedido quedó pendiente de confirmación.');
+  const url='https://wa.me/'+settings.wa.replace(/\D/g,'')+'?text='+encodeURIComponent(lines.join('\n'));
+  if(waWindow){waWindow.location=url;waWindow.opener=null}else window.location.href=url;
+  cart={};persistCart();renderCart();closeCheckout();closeCart();
+  alert('¡Pedido registrado! Ahora podés enviarlo por WhatsApp para coordinar.');
+ }catch(err){
+  if(waWindow)waWindow.close();
+  errorEl.textContent='No se pudo registrar el pedido: '+(err?.message||'Error inesperado. Intentá nuevamente.');
+ }finally{
+  button.disabled=false;button.textContent='Registrar pedido y continuar';
+ }
+}
+
 async function openAdmin(){admin.classList.add('open');loginView.classList.remove('hidden');adminView.classList.add('hidden');adminEmail.value='';adminPassword.value='';loginError.textContent='';if(!sbClient){loginError.textContent='El servicio de administración no pudo conectarse. Recargá la página con conexión a internet.';return}const {data}=await sbClient.auth.getSession();if(data.session)showAdmin()}
 function closeAdmin(){admin.classList.remove('open')}
 async function sendRecoveryEmail(){if(!sbClient){loginError.textContent='No se pudo conectar con el servicio de administración.';return}const email=adminEmail.value.trim();loginError.textContent='';if(!email){loginError.textContent='Ingresá primero tu correo electrónico.';return}const {error}=await sbClient.auth.resetPasswordForEmail(email,{redirectTo:'https://santinoriboldi07-tech.github.io/VOLT-Tienda/'});loginError.textContent=error?'No se pudo enviar el correo: '+error.message:'Si el correo está registrado, recibirás un enlace para crear una nueva contraseña.';}
